@@ -54,6 +54,8 @@ export default function RootLayout({
           id="gfonts-css"
           href="https://google-fonts.jialeliu.com/css2?family=Inter:wght@300;400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap"
           media="print"
+          // The inline script below flips media to "all" on load, before hydration
+          suppressHydrationWarning
         />
         <script
           dangerouslySetInnerHTML={{
