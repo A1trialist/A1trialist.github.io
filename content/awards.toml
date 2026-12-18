@@ -3,6 +3,12 @@ title = "Awards"
 description = "Honors and awards I have received."
 
 [[items]]
+title = "NSFC Program for Young Students in Basic Research"
+subtitle = "National Natural Science Foundation of China (NSFC)"
+date = "2027-2029"
+content = ""
+
+[[items]]
 title = "Best Paper Award"
 subtitle = "IEEE Satellite"
 date = "2026"
