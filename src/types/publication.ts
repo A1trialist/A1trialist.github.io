@@ -23,6 +23,11 @@ export interface Publication {
   month?: string;
   publishedDate?: string;
   doi?: string;
+  isbn?: string;
+  publisher?: string;
+  paperSlug?: string;
+  publisherUrl?: string;
+  statusNote?: string;
   arxivId?: string;
   pmid?: string;
   url?: string;
@@ -62,6 +67,7 @@ export type PublicationType =
 export type PublicationStatus =
   | 'published'
   | 'accepted'
+  | 'presented'
   | 'under-review'
   | 'submitted'
   | 'in-preparation'

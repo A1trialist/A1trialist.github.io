@@ -70,7 +70,7 @@ export function parseBibTeX(bibtexContent: string): Publication[] {
       year,
       month: monthMapping[tags.month?.toLowerCase()] ? String(month) : tags.month,
       type,
-      status: 'published',
+      status: tags.paperstatus === 'accepted' ? 'accepted' : tags.paperstatus === 'presented' ? 'presented' : 'published',
       tags: keywords,
       keywords,
       researchArea: detectResearchArea(tags.title, keywords),
@@ -82,6 +82,13 @@ export function parseBibTeX(bibtexContent: string): Publication[] {
       issue: tags.number,
       pages: tags.pages,
       doi: tags.doi,
+      isbn: tags.isbn,
+      publisher: cleanBibTeXString(tags.publisher),
+      // Future BibTeX entries automatically receive their own detail pages.
+      paperSlug: tags.paperpage || entry.citationKey?.replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase(),
+      publisherUrl: tags.publisherurl,
+      statusNote: cleanBibTeXString(tags.statusnote),
+      pdfUrl: tags.localpdf,
       url: tags.url,
       code: tags.code,
       preprint: tags.preprint || tags.preprinturl,
@@ -91,7 +98,7 @@ export function parseBibTeX(bibtexContent: string): Publication[] {
       preview,
 
       // Store original BibTeX (excluding custom fields)
-      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'description', 'keywords', 'code', 'preprint', 'preprinturl']),
+      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'description', 'keywords', 'code', 'preprint', 'preprinturl', 'paperpage', 'publisherurl', 'localpdf', 'paperstatus', 'statusnote']),
     };
 
     // Clean up undefined fields
@@ -242,6 +249,9 @@ function reconstructBibTeX(entry: { entryType: string; citationKey: string; entr
     // Skip excluded fields
     if (!excludeFields.includes(key.toLowerCase())) {
       let cleanValue = value;
+      if (key.toLowerCase() === 'url' && entryTags.publisherurl) {
+        cleanValue = entryTags.publisherurl;
+      }
 
       // Clean author field by removing # and * symbols
       if (key.toLowerCase() === 'author') {
